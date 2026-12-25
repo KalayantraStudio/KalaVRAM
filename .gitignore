@@ -1,0 +1,17 @@
+/build/
+/bin/
+/obj/
+/.vs/
+*.user
+*.suo
+*.pdb
+*.exe
+*.zip
+*.log
+*.json
+*.csv
+*.gguf
+*.safetensors
+.env*
+Thumbs.db
+.DS_Store
