@@ -4,13 +4,24 @@
 
 KalaVRAM watches apps you choose. When one opens, it can unload **one selected LM Studio model**. After the last watched app closes, KalaVRAM waits eight seconds and loads that model again. You can also use the manual controls. It starts in monitor mode every time.
 
+[![Blender stays open as free GPU memory increases from 5,326 to 7,697 MiB](KalaVRAM-demo-preview.gif)](https://github.com/KalayantraStudio/KalaVRAM/raw/refs/heads/main/KalaVRAM-Blender-demo-v3.mp4)
+
+[Watch the 29-second demo (MP4, 5.6 MB)](https://github.com/KalayantraStudio/KalaVRAM/raw/refs/heads/main/KalaVRAM-Blender-demo-v3.mp4) · [Get the free Windows build](https://github.com/KalayantraStudio/KalaVRAM/releases/tag/v0.2.0)
+
+With the same Blender viewport open, unloading an idle Qwen3.5 2B model freed **2,371 MiB (2.32 GiB)** on an RTX 4060 Laptop GPU. Each figure is the median of seven readings. The video condenses the 24.3-second restore after Blender closed. The setup sequence uses an example app list. Use an idle model because unloading can interrupt active requests.
+
+<details>
+<summary>Desktop dashboard with sample readings</summary>
+
 ![KalaVRAM desktop dashboard with simulated readings and a demo model](dashboard.png)
+
+</details>
 
 ### Who it's for
 
 Say you keep a local coding assistant loaded between requests, then open Blender and a video editor. Both apps need the same GPU. Select both in KalaVRAM and the model stays out of the way until both close. If you only need a timeout, [LM Studio’s built-in idle timer](https://lmstudio.ai/docs/developer/core/ttl-and-auto-evict) may be enough.
 
-In one test, unloading a 2B model freed **2.31 GiB** while Blender stayed open. Your result depends on model size, GPU offload and context length. [See the measurements and method](benchmark.md).
+In a separate test, unloading a 2B model freed **2.31 GiB** while Blender stayed open. Your result depends on model size, GPU offload and context length. [See the measurements and method](benchmark.md).
 
 ### Requirements
 
